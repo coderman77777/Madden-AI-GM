@@ -135,12 +135,22 @@ def player_value_score(ovr: int, age: int, min_age: int = AGE_BEST, max_age: int
 
     return(0.7 * overall_score) + (0.3 * age_score)
 
+def score_positonal_value(position_group_values: list):
+    total = 0
+    for player in position_group_values:
+        total += player
+    score = total / len(position_group_values)
+    print(f"SCORE: {score}")
 
+
+        
 
 
 # TODO:
 # def score_positional_value() ...
-# calculate which side has better places
+# list best players ordered by overall
+# list score for each position group ordered by overall
+# calculate which side has better players
 # calculate how many players are above x value
 
       

@@ -140,6 +140,7 @@ def score_positonal_value(position_group_values: list):
     for player in position_group_values:
         total += player
     score = total / len(position_group_values)
+    return score
     print(f"SCORE: {score}")
 
 

@@ -6,7 +6,9 @@ def create_strategy(urgency: int, rank: int, ovr: int, team_id: int, players_by_
         
         print("URGENCY LOW")
         roster = positional_breakdown(players_by_team[team_id])
+        evaluated_positions = []
         for position, players in roster.items():
+            
             print(f"\nEvaluating {position} room")
             group_values = []
             for player in players:
@@ -15,9 +17,29 @@ def create_strategy(urgency: int, rank: int, ovr: int, team_id: int, players_by_
                 first_name = player['PFNA']
                 last_name = player['PLNA']
                 score = player_value_score(int(overall), int(age))
+                player["score"] = score
                 group_values.append(score)
+                position_group = {"position": f"{position}", "overall": f"{overall}"}
                 print(f"{first_name} {last_name} {age}yrs {overall}ovr value: {score}")
-            score_positonal_value(group_values)
+            group_score = score_positonal_value(group_values)
+            sorted_players = sorted(players, key=lambda p: p["score"], reverse = True)
+            evaluated_positions.append({
+                "position": position,
+                "room_score": group_score,
+                "players": sorted_players
+            })
+
+        evaluated_positions.sort(key=lambda room: room["room_score"], reverse=True)
+
+        for room in evaluated_positions:
+            print(f"\n=== {room["position"]} Room (Value: {room["room_score"]}) ===")
+            for p in room["players"]:
+                 print(f"{p['score']} {p['POVR']} -  {p['PFNA']} {p['PLNA']}")
+        # TODO:
+        # Clean up what is printed (it prints basically the same thing twice)
+        # SORT ALL PLAYERS BY VALUE
+
+
 
         # # Check QB OVR
         # qbs = get_positional_group('QB', positional_breakdown(players_by_team[team_id]))

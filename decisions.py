@@ -45,7 +45,12 @@ def create_strategy(urgency: int, rank: int, ovr: int, team_id: int, players_by_
 
         # TODO:
         # Clean up what is printed (it prints basically the same thing twice)
-        # SORT ALL PLAYERS BY VALUE
+        # CALC which side of the ball is better
+            # Defense
+            # Offense
+        # Get all team's roster calcs
+        # Get all team's needed positions bottom 5 positions
+        
 
 
 

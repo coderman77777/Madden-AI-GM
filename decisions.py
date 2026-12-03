@@ -50,7 +50,13 @@ def create_strategy(urgency: int, rank: int, ovr: int, team_id: int, players_by_
             # Offense
         # Get all team's roster calcs
         # Get all team's needed positions bottom 5 positions
+        # Generate untouchables
+        # Generate plans
+        # Generate Trades
+        # Consider coaching staff strengths
+
         
+
 
 
 
